@@ -1,0 +1,47 @@
+/* Styles for the customer login page */
+section {
+    width: 400px;
+    float: left;
+    margin-left: 1em;
+    display: flex;
+}
+
+/* Make the form a grid */
+form {
+    display: grid;
+    grid-template-columns: 150px 1fr; /* Label column and Input column */
+    gap: 15px; /* Spacing between rows and columns */
+    align-items: center;
+}
+
+/* Headers should span across both columns */
+form h2 {
+    grid-column: 1 / span 2;
+}
+
+/* Labels sit in column 1 */
+label {
+    padding-right: 10px;
+}
+
+/* Inputs sit in column 2 */
+input[type="text"],
+input[type="password"] {
+    width: 100%;    
+    box-sizing: border-box; /* Ensures padding doesn't break width */
+}
+
+/* Button container spans both columns */
+.button-row {
+    grid-column: 1 / span 2;
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 1em;
+}
+
+/* Style the buttons */
+input[type="submit"], 
+input[type="button"] {
+    cursor: pointer;
+}

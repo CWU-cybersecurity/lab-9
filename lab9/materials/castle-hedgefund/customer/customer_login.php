@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Castle Hedgefund</title> 
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/customer_login.css">
+</head>
+
+<body>
+    <?php include 'view/header.php'; ?>
+    <?php include 'view/horizontal_nav_bar.php'; ?>
+    <main>
+        <section>
+            <form action="?action=customer_page" method="POST">
+                <h2>Employee Login</h2>
+                
+                <label for="email">Email Address:</label>
+                <input type="text" id="email" name="email">
+                
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password">
+                
+                <div class="button-row">
+                    <input type="submit" id="login" value="Login">
+                    <input type="button" id="cancel" value="Cancel">
+                    <input type="button" id="register" value="Don't have an account? Register here!">
+                </div>
+            </form>
+            <!-- embedded script for invalid email address -->
+            <script>
+                "use strict";
+                
+                const $ = selector => document.querySelector(selector);
+                
+                const checkEmailAddress = (email) => {
+                    // check if not in valid email format
+                    const regex = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/;
+                    if (!regex.test(email)) {
+                        alert("Invalid email address");
+                        $("#email").value = email;
+                        $("#email").focus();
+                        event.preventDefault();
+                    }
+                };
+                
+                document.addEventListener("DOMContentLoaded", () => {
+                    $("#login").addEventListener("click", () => {
+                        const email = $("#email").value;
+                        // checkEmailAddress(email);
+                    });
+                    // clear all input fields
+                    $("#cancel").addEventListener("click", () => {
+                        $("#email").value = "";
+                        $("#password").value = "";
+                        $("#email").focus();
+                    });
+                    // redirect to register page
+                    $("#register").addEventListener("click", () => {
+                        window.location.href = "?action=customer_register";
+                    });
+                });
+            </script>
+        </section>
+    </main>
+    <?php include 'view/footer.php'; ?>
+    <script src="scripts\date.js"></script>
+</body>    
+</html>
